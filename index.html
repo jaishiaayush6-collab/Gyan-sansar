@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LEARNIFY | Online Learning Platform</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+:root{
+    --bg:#f4f6fc;
+    --card:#ffffff;
+    --text:#172033;
+    --primary:#5b4bdb;
+    --secondary:#8875ff;
+    --muted:#64748b;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+/* 15 THEMES */
+
+body[data-theme="dark"]{
+--bg:#101827;--card:#1e293b;--text:#ffffff;--muted:#cbd5e1;
+}
+
+body[data-theme="blue"]{
+--primary:#0875d1;--secondary:#38bdf8;
+}
+
+body[data-theme="green"]{
+--primary:#059669;--secondary:#34d399;
+}
+
+body[data-theme="pink"]{
+--primary:#db2777;--secondary:#f472b6;
+}
+
+body[data-theme="purple"]{
+--primary:#9333ea;--secondary:#c084fc;
+}
+
+body[data-theme="orange"]{
+--primary:#ea580c;--secondary:#fb923c;
+}
+
+body[data-theme="red"]{
+--primary:#dc2626;--secondary:#f87171;
+}
+
+body[data-theme="ocean"]{
+--primary:#0891b2;--secondary:#22d3ee;
+}
+
+body[data-theme="forest"]{
+--primary:#166534;--secondary:#4ade80;
+}
+
+body[data-theme="rose"]{
+--primary:#e11d48;--secondary:#fb7185;
+}
+
+body[data-theme="yellow"]{
+--primary:#ca8a04;--secondary:#facc15;
+}
+
+body[data-theme="skyblue"]{
+--primary:#0284c7;--secondary:#7dd3fc;
+}
+
+body[data-theme="royal"]{
+--primary:#4338ca;--secondary:#818cf8;
+}
+
+body[data-theme="sepia"]{
+--bg:#f4ecd8;--card:#fff9e9;
+--text:#513b25;--primary:#946c36;
+}
+
+body[data-theme="midnight"]{
+--bg:#090d20;--card:#171d36;
+--text:#ffffff;--primary:#6366f1;
+}
+
+/* HEADER */
+
+header{
+    background:var(--card);
+    padding:14px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 20px #00000012;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-logo{
+    width:60px;
+    height:60px;
+    border-radius:17px;
+    object-fit:cover;
+    border:3px solid var(--primary);
+}
+
+.brand h2{
+    color:var(--primary);
+    font-size:25px;
+    letter-spacing:2px;
+}
+
+.brand p{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+    letter-spacing:1px;
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--text);
+    font-size:14px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--primary);
+}
+
+.controls{
+    display:flex;
+    gap:8px;
+}
+
+select{
+    padding:10px;
+    border-radius:9px;
+    border:1px solid #ddd;
+    background:var(--card);
+    color:var(--text);
+    cursor:pointer;
+    max-width:155px;
+}
+
+/* HERO */
+
+.hero{
+    padding:90px 20px;
+    text-align:center;
+    color:white;
+    background:
+    linear-gradient(120deg,
+    var(--primary),
+    var(--secondary));
+}
+
+.hero h1{
+    font-size:45px;
+    margin-bottom:18px;
+}
+
+.hero p{
+    font-size:17px;
+    margin-bottom:30px;
+    line-height:1.7;
+}
+
+.hero-search{
+    width:min(600px,95%);
+    padding:17px 22px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    font-size:16px;
+    box-shadow:0 8px 25px #00000020;
+}
+
+/* MAIN */
+
+.container{
+    width:90%;
+    max-width:1250px;
+    margin:55px auto;
+}
+
+.section-title{
+    font-size:29px;
+    margin-bottom:12px;
+}
+
+.section-desc{
+    color:var(--muted);
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+/* CATEGORY */
+
+.categories{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.category{
+    padding:11px 18px;
+    border-radius:30px;
+    border:1px solid var(--primary);
+    color:var(--text);
+    background:var(--card);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.category.active,
+.category:hover{
+    background:var(--primary);
+    color:white;
+}
+
+/* SUBJECT CARDS */
+
+.subjects{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+}
+
+.subject{
+    background:var(--card);
+    padding:25px;
+    border-radius:17px;
+    border-bottom:4px solid var(--primary);
+    box-shadow:0 5px 20px #00000009;
+    transition:.3s;
+}
+
+.subject:hover{
+    transform:translateY(-7px);
+    box-shadow:0 12px 30px #00000015;
+}
+
+.subject-icon{
+    font-size:43px;
+    margin-bottom:17px;
+}
+
+.subject h3{
+    font-size:19px;
+    margin-bottom:12px;
+}
+
+.subject p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.subject a{
+    display:inline-block;
+    text-decoration:none;
+    background:var(--primary);
+    color:white;
+    padding:11px 17px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* DEVELOPER */
+
+.developer-section{
+    background:var(--card);
+    padding:70px 20px;
+    margin-top:80px;
+}
+
+.developer-heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.developer-heading h2{
+    font-size:32px;
+    color:var(--primary);
+}
+
+.developer-heading p{
+    margin-top:12px;
+    color:var(--muted);
+}
+
+.developer-card{
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:45px;
+    padding:30px;
+    background:var(--bg);
+    border-radius:22px;
+    box-shadow:0 10px 35px #00000010;
+    flex-wrap:wrap;
+}
+
+.developer-photo{
+    width:290px;
+    height:390px;
+    object-fit:cover;
+    object-position:center top;
+    border-radius:18px;
+    border:5px solid var(--primary);
+    box-shadow:0 10px 30px #00000020;
+}
+
+.developer-info{
+    flex:1;
+    min-width:250px;
+}
+
+.dev-label{
+    display:inline-block;
+    background:var(--primary);
+    color:white;
+    padding:9px 17px;
+    border-radius:30px;
+    font-size:12px;
+    letter-spacing:1px;
+    margin-bottom:20px;
+}
+
+.developer-info h2{
+    font-size:35px;
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.developer-info h3{
+    font-size:17px;
+    margin-bottom:20px;
+}
+
+.developer-info p{
+    color:var(--muted);
+    line-height:1.9;
+    font-size:15px;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:25px;
+}
+
+.tags span{
+    background:var(--card);
+    border:1px solid var(--primary);
+    color:var(--text);
+    padding:10px 13px;
+    border-radius:9px;
+    font-size:13px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#101827;
+    color:white;
+    text-align:center;
+    padding:45px 20px;
+}
+
+.footer-logo{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.footer-logo img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid white;
+}
+
+footer h2{
+    font-size:27px;
+    letter-spacing:2px;
+}
+
+footer p{
+    color:#cbd5e1;
+    line-height:2;
+}
+
+.footer-line{
+    width:80%;
+    max-width:700px;
+    margin:25px auto;
+    border:0;
+    border-top:1px solid #ffffff30;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+header{
+    justify-content:center;
+}
+
+nav{
+    justify-content:center;
+}
+
+.hero h1{
+    font-size:32px;
+}
+
+.developer-card{
+    justify-content:center;
+    text-align:center;
+}
+
+.developer-photo{
+    width:240px;
+    height:330px;
+}
+
+.developer-info h2{
+    font-size:28px;
+}
+
+.tags{
+    justify-content:center;
+}
+
+}
+
+@media(max-width:480px){
+
+.brand h2{
+    font-size:21px;
+}
+
+.controls{
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+select{
+    max-width:145px;
+}
+
+.hero{
+    padding:65px 15px;
+}
+
+.hero h1{
+    font-size:27px;
+}
+
+.section-title{
+    font-size:24px;
+}
+
+}
+
+</style>
+</head>
+
+<body data-theme="default">
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="brand">
+
+        <img src="aayush.png"
+        class="brand-logo"
+        alt="LEARNIFY Logo">
+
+        <div>
+            <h2>LEARNIFY</h2>
+            <p>LEARN • EXPLORE • GROW</p>
+        </div>
+
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#about">About</a>
+        <a href="#developer">Developer</a>
+    </nav>
+
+    <div class="controls">
+
+        <select id="language" onchange="changeLanguage()">
+            <option value="en">🇬🇧 English</option>
+            <option value="ne">🇳🇵 नेपाली</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="zh">🇨🇳 Chinese</option>
+            <option value="ja">🇯🇵 Japanese</option>
+            <option value="ko">🇰🇷 Korean</option>
+            <option value="ar">🇸🇦 Arabic</option>
+            <option value="pt">🇧🇷 Portuguese</option>
+            <option value="ru">🇷🇺 Russian</option>
+            <option value="bn">🇧🇩 Bengali</option>
+            <option value="ur">🇵🇰 Urdu</option>
+            <option value="it">🇮🇹 Italian</option>
+            <option value="tr">🇹🇷 Turkish</option>
+            <option value="th">🇹🇭 Thai</option>
+            <option value="id">🇮🇩 Indonesian</option>
+            <option value="vi">🇻🇳 Vietnamese</option>
+            <option value="sw">🌍 Swahili</option>
+        </select>
+
+        <select id="theme" onchange="changeTheme()">
+            <option value="default">Default</option>
+            <option value="dark">Dark</option>
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+            <option value="pink">Pink</option>
+            <option value="purple">Purple</option>
+            <option value="orange">Orange</option>
+            <option value="red">Red</option>
+            <option value="ocean">Ocean</option>
+            <option value="forest">Forest</option>
+            <option value="rose">Rose</option>
+            <option value="yellow">Yellow</option>
+            <option value="skyblue">Sky Blue</option>
+            <option value="royal">Royal</option>
+            <option value="sepia">Sepia</option>
+            <option value="midnight">Midnight</option>
+        </select>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="about">
+
+    <h1 id="heroTitle">
+        Welcome to LEARNIFY
+    </h1>
+
+    <p id="heroDesc">
+        Discover Knowledge. Develop Skills.
+        Build Your Future.
+    </p>
+
+    <input
+    type="search"
+    id="search"
+    class="hero-search"
+    placeholder="🔍 Search any subject..."
+    oninput="searchSubjects()">
+
+</section>
+
+
+<!-- SUBJECTS -->
+
+<main class="container" id="subjects">
+
+    <h2 class="section-title" id="subjectTitle">
+        📚 Explore All Learning Subjects
+    </h2>
+
+    <p class="section-desc">
+        Explore different subjects, discover new skills
+        and make your learning journey amazing.
+    </p>
+
+    <div class="categories">
+
+        <button class="category active"
+        onclick="filterSubjects('all',this)">All</button>
+
+        <button class="category"
+        onclick="filterSubjects('science',this)">Science</button>
+
+        <button class="category"
+        onclick="filterSubjects('technology',this)">Technology</button>
+
+        <button class="category"
+        onclick="filterSubjects('language',this)">Languages</button>
+
+        <button class="category"
+        onclick="filterSubjects('social',this)">Social Studies</button>
+
+        <button class="category"
+        onclick="filterSubjects('arts',this)">Arts</button>
+
+    </div>
+
+    <div class="subjects" id="subjectList"></div>
+
+</main>
+
+
+<!-- DEVELOPER -->
+
+<section class="developer-section" id="developer">
+
+    <div class="developer-heading">
+
+        <h2>Meet The Developer</h2>
+
+        <p>
+            The person behind the LEARNIFY platform.
+        </p>
+
+    </div>
+
+    <div class="developer-card">
+
+        <img
+        src="aayush.png"
+        alt="Aayush Jaishi"
+        class="developer-photo">
+
+        <div class="developer-info">
+
+            <span class="dev-label">
+                FOUNDER & DEVELOPER
+            </span>
+
+            <h2>AAYUSH JAISHI</h2>
+
+            <h3>Creator of LEARNIFY</h3>
+
+            <p>
+                Welcome to LEARNIFY!
+
+                I am Aayush Jaishi, the creator and
+                developer of this educational platform.
+
+                LEARNIFY is designed to make learning
+                easier, more accessible and more enjoyable
+                for students around the world.
+
+                Our mission is to encourage knowledge,
+                creativity, technology and lifelong learning.
+            </p>
+
+            <div class="tags">
+
+                <span>💻 Web Development</span>
+                <span>🤖 Artificial Intelligence</span>
+                <span>📚 Education</span>
+                <span>🌐 Technology</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+
+        <img src="aayush.png" alt="Logo">
+
+        <h2>LEARNIFY</h2>
+
+    </div>
+
+    <p>Learn Today • Lead Tomorrow</p>
+
+    <p>Knowledge is the key to success.</p>
+
+    <hr class="footer-line">
+
+    <p>
+        Designed & Developed by
+        <strong>AAYUSH JAISHI</strong>
+    </p>
+
+    <p>
+        © 2026 LEARNIFY. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* SUBJECT DATABASE */
+
+const subjects = [
+
+["📐","Mathematics","Numbers, Algebra, Geometry and Calculus.","science","mathematics.html"],
+
+["🔬","Physics","Motion, Energy, Electricity and Matter.","science","physics.html"],
+
+["🧪","Chemistry","Atoms, Elements and Chemical Reactions.","science","chemistry.html"],
+
+["🧬","Biology","Living Organisms and Human Biology.","science","biology.html"],
+
+["🌍","Geography","Countries, Maps and Environment.","social","geography.html"],
+
+["📜","History","Civilizations and Historical Events.","social","history.html"],
+
+["🏛️","Civics","Government and Democracy.","social","civics.html"],
+
+["💰","Economics","Money, Business and Markets.","social","economics.html"],
+
+["💻","Computer Science","Computer Knowledge and Programming.","technology","computer-science.html"],
+
+["🤖","Artificial Intelligence","Artificial Intelligence and Machine Learning.","technology","artificial-intelligence.html"],
+
+["🌐","Web Development","HTML, CSS and JavaScript.","technology","web-development.html"],
+
+["🔐","Cybersecurity","Digital Safety and Security.","technology","cybersecurity.html"],
+
+["🐍","Python Programming","Learn Python Programming.","technology","python-programming.html"],
+
+["📱","Mobile Development","Android and Mobile Applications.","technology","mobile-development.html"],
+
+["📖","English","English Grammar and Communication.","language","english.html"],
+
+["🇳🇵","Nepali","Nepali Language and Literature.","language","nepali.html"],
+
+["🇮🇳","Hindi","Hindi Grammar and Language.","language","hindi.html"],
+
+["🇫🇷","French","French Language Learning.","language","french.html"],
+
+["🇩🇪","German","German Language Learning.","language","german.html"],
+
+["🇯🇵","Japanese","Japanese Language Learning.","language","japanese.html"],
+
+["🎨","Drawing","Drawing and Creative Art.","arts","drawing.html"],
+
+["🎵","Music","Music Theory and Instruments.","arts","music.html"],
+
+["🎭","Drama","Acting and Theatre.","arts","drama.html"],
+
+["✍️","Creative Writing","Storytelling and Writing Skills.","arts","creative-writing.html"],
+
+["📚","Literature","Poetry, Stories and Novels.","language","literature.html"],
+
+["🧠","Psychology","Human Behavior and Mind.","social","psychology.html"],
+
+["⚖️","Law","Legal Systems and Laws.","social","law.html"],
+
+["🌱","Environmental Science","Nature and Sustainability.","science","environmental-science.html"],
+
+["🚀","Astronomy","Planets, Stars and Space.","science","astronomy.html"],
+
+["🏃","Physical Education","Sports and Physical Activity.","arts","physical-education.html"],
+
+["📊","Statistics","Data and Probability.","science","statistics.html"],
+
+["🧮","Accounting","Financial Records and Accounts.","social","accounting.html"],
+
+["🌾","Agriculture","Farming and Agricultural Science.","science","agriculture.html"],
+
+["🛠️","Engineering","Engineering and Innovation.","technology","engineering.html"],
+
+["💡","Entrepreneurship","Business and Innovation.","social","entrepreneurship.html"]
+
+];
+
+
+/* SUBJECT DISPLAY */
+
+let currentCategory="all";
+
+function renderSubjects(list){
+
+const container=document.getElementById("subjectList");
+
+container.innerHTML="";
+
+if(list.length===0){
+
+container.innerHTML="<h3>No subjects found!</h3>";
+
+return;
+
+}
+
+list.forEach(item=>{
+
+const card=document.createElement("div");
+
+card.className="subject";
+
+const icon=document.createElement("div");
+icon.className="subject-icon";
+icon.textContent=item[0];
+
+const title=document.createElement("h3");
+title.textContent=item[1];
+
+const desc=document.createElement("p");
+desc.textContent=item[2];
+
+const link=document.createElement("a");
+link.href=item[4];
+link.textContent="Start Learning →";
+
+card.append(icon,title,desc,link);
+
+container.appendChild(card);
+
+});
+
+}
+
+
+/* SEARCH */
+
+function searchSubjects(){
+
+const query=document
+.getElementById("search")
+.value.toLowerCase();
+
+const filtered=subjects.filter(item=>{
+
+const searchMatch=item.join(" ")
+.toLowerCase().includes(query);
+
+const categoryMatch=
+currentCategory==="all" ||
+item[3]===currentCategory;
+
+return searchMatch && categoryMatch;
+
+});
+
+renderSubjects(filtered);
+
+}
+
+
+/* CATEGORY FILTER */
+
+function filterSubjects(category,button){
+
+currentCategory=category;
+
+document.querySelectorAll(".category")
+.forEach(btn=>btn.classList.remove("active"));
+
+button.classList.add("active");
+
+searchSubjects();
+
+}
+
+
+/* THEME SYSTEM */
+
+function changeTheme(){
+
+const theme=document.getElementById("theme").value;
+
+document.body.dataset.theme=theme;
+
+localStorage.setItem("learnifyTheme",theme);
+
+}
+
+
+/* LANGUAGE SYSTEM */
+
+const translations={
+
+en:[
+"Welcome to LEARNIFY",
+"Discover Knowledge. Develop Skills. Build Your Future.",
+"📚 Explore All Learning Subjects",
+"🔍 Search any subject..."
+],
+
+ne:[
+"LEARNIFY मा स्वागत छ",
+"ज्ञान प्राप्त गर्नुहोस्। सीप विकास गर्नुहोस्। भविष्य निर्माण गर्नुहोस्।",
+"📚 सबै विषयहरू अध्ययन गर्नुहोस्",
+"🔍 कुनै विषय खोज्नुहोस्..."
+],
+
+hi:[
+"LEARNIFY में आपका स्वागत है",
+"ज्ञान प्राप्त करें। कौशल विकसित करें। अपना भविष्य बनाएं।",
+"📚 सभी विषयों का अन्वेषण करें",
+"🔍 विषय खोजें..."
+],
+
+es:[
+"Bienvenido a LEARNIFY",
+"Descubre conocimientos y desarrolla habilidades.",
+"📚 Explora todas las materias",
+"🔍 Buscar materias..."
+],
+
+fr:[
+"Bienvenue sur LEARNIFY",
+"Découvrez le savoir et développez vos compétences.",
+"📚 Explorer toutes les matières",
+"🔍 Rechercher..."
+],
+
+de:[
+"Willkommen bei LEARNIFY",
+"Entdecke Wissen und entwickle Fähigkeiten.",
+"📚 Alle Fächer entdecken",
+"🔍 Fach suchen..."
+],
+
+zh:[
+"欢迎来到 LEARNIFY",
+"探索知识，发展技能，创造未来。",
+"📚 探索所有科目",
+"🔍 搜索科目..."
+],
+
+ja:[
+"LEARNIFYへようこそ",
+"知識を発見し、スキルを伸ばそう。",
+"📚 すべての科目",
+"🔍 科目を検索..."
+],
+
+ko:[
+"LEARNIFY에 오신 것을 환영합니다",
+"지식을 발견하고 기술을 개발하세요.",
+"📚 모든 과목 탐색",
+"🔍 과목 검색..."
+],
+
+ar:[
+"مرحباً بك في LEARNIFY",
+"اكتشف المعرفة وطور مهاراتك.",
+"📚 استكشف جميع المواد",
+"🔍 ابحث عن مادة..."
+],
+
+pt:[
+"Bem-vindo ao LEARNIFY",
+"Descubra conhecimentos e desenvolva habilidades.",
+"📚 Explorar todas as matérias",
+"🔍 Pesquisar..."
+],
+
+ru:[
+"Добро пожаловать в LEARNIFY",
+"Откройте знания и развивайте навыки.",
+"📚 Все предметы",
+"🔍 Поиск..."
+],
+
+bn:[
+"LEARNIFY-তে স্বাগতম",
+"জ্ঞান অর্জন করুন এবং দক্ষতা বাড়ান।",
+"📚 সকল বিষয় অন্বেষণ করুন",
+"🔍 বিষয় খুঁজুন..."
+],
+
+ur:[
+"LEARNIFY میں خوش آمدید",
+"علم حاصل کریں اور مہارتیں بڑھائیں۔",
+"📚 تمام مضامین",
+"🔍 مضمون تلاش کریں..."
+],
+
+it:[
+"Benvenuto su LEARNIFY",
+"Scopri conoscenze e sviluppa competenze.",
+"📚 Esplora tutte le materie",
+"🔍 Cerca..."
+],
+
+tr:[
+"LEARNIFY'ye hoş geldiniz",
+"Bilgi keşfedin ve becerilerinizi geliştirin.",
+"📚 Tüm dersleri keşfet",
+"🔍 Ders ara..."
+],
+
+th:[
+"ยินดีต้อนรับสู่ LEARNIFY",
+"ค้นพบความรู้และพัฒนาทักษะ",
+"📚 สำรวจทุกวิชา",
+"🔍 ค้นหาวิชา..."
+],
+
+id:[
+"Selamat datang di LEARNIFY",
+"Temukan pengetahuan dan kembangkan keterampilan.",
+"📚 Jelajahi semua mata pelajaran",
+"🔍 Cari mata pelajaran..."
+],
+
+vi:[
+"Chào mừng đến với LEARNIFY",
+"Khám phá kiến thức và phát triển kỹ năng.",
+"📚 Khám phá tất cả môn học",
+"🔍 Tìm môn học..."
+],
+
+sw:[
+"Karibu LEARNIFY",
+"Jifunze maarifa na kukuza ujuzi.",
+"📚 Chunguza masomo yote",
+"🔍 Tafuta somo..."
+]
+
+};
+
+
+/* CHANGE LANGUAGE */
+
+function changeLanguage(){
+
+const lang=document.getElementById("language").value;
+
+const t=translations[lang] || translations.en;
+
+document.getElementById("heroTitle").textContent=t[0];
+
+document.getElementById("heroDesc").textContent=t[1];
+
+document.getElementById("subjectTitle").textContent=t[2];
+
+document.getElementById("search").placeholder=t[3];
+
+localStorage.setItem("learnifyLanguage",lang);
+
+}
+
+
+/* SAVE SETTINGS */
+
+window.onload=()=>{
+
+const savedTheme=localStorage.getItem("learnifyTheme");
+
+const savedLanguage=localStorage.getItem("learnifyLanguage");
+
+if(savedTheme){
+
+document.getElementById("theme").value=savedTheme;
+
+changeTheme();
+
+}
+
+if(savedLanguage){
+
+document.getElementById("language").value=savedLanguage;
+
+changeLanguage();
+
+}
+
+renderSubjects(subjects);
+
+};
+
+</script>
+
+</body>
+</html>
