@@ -7,151 +7,46 @@
 
 <title>ज्ञान संसार | GYAAN SANSAR</title>
 
-<meta name="description" content="ज्ञान संसार - सिकौँ, बुझौँ र अघि बढौँ। नेपालको डिजिटल शैक्षिक प्लेटफर्म।">
+<meta name="description" content="ज्ञान संसार - सिकौँ, बुझौँ र अघि बढौँ।">
 
 <style>
-
-/* =========================
-   GLOBAL DESIGN
-========================= */
-
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:"Segoe UI",Arial,sans-serif;
 }
 
-:root{
-    --primary:#0756b5;
-    --secondary:#f5ae25;
-    --bg:#f3f6fc;
-    --card:#ffffff;
-    --text:#17243a;
-    --muted:#64748b;
-    --border:#e2e8f0;
-    --shadow:0 8px 30px rgba(0,0,0,.07);
+html{
+    scroll-behavior:smooth;
 }
 
 body{
-    background:var(--bg);
-    color:var(--text);
-    transition:.3s;
+    font-family:"Noto Sans Devanagari","Segoe UI",sans-serif;
+    background:#f3f6fc;
+    color:#17243a;
+    line-height:1.7;
 }
 
-a{
-    text-decoration:none;
-    color:inherit;
-}
-
-button,select,input{
-    font:inherit;
-}
-
-/* =========================
-   15 PROFESSIONAL THEMES
-========================= */
-
-body[data-theme="dark"]{
---primary:#818cf8;
---secondary:#fbbf24;
---bg:#101827;
---card:#1e293b;
---text:#f8fafc;
---muted:#cbd5e1;
---border:#334155;
-}
-
-body[data-theme="blue"]{
---primary:#0875d1;--secondary:#38bdf8;
-}
-
-body[data-theme="green"]{
---primary:#059669;--secondary:#34d399;
-}
-
-body[data-theme="pink"]{
---primary:#db2777;--secondary:#f472b6;
-}
-
-body[data-theme="purple"]{
---primary:#9333ea;--secondary:#c084fc;
-}
-
-body[data-theme="orange"]{
---primary:#ea580c;--secondary:#fb923c;
-}
-
-body[data-theme="red"]{
---primary:#dc2626;--secondary:#f87171;
-}
-
-body[data-theme="ocean"]{
---primary:#0891b2;--secondary:#22d3ee;
-}
-
-body[data-theme="forest"]{
---primary:#166534;--secondary:#4ade80;
-}
-
-body[data-theme="rose"]{
---primary:#e11d48;--secondary:#fb7185;
-}
-
-body[data-theme="yellow"]{
---primary:#ca8a04;--secondary:#facc15;
-}
-
-body[data-theme="skyblue"]{
---primary:#0284c7;--secondary:#7dd3fc;
-}
-
-body[data-theme="royal"]{
---primary:#4338ca;--secondary:#818cf8;
-}
-
-body[data-theme="sepia"]{
---primary:#946c36;
---secondary:#d6a75b;
---bg:#f4ecd8;
---card:#fff9e9;
---text:#513b25;
---muted:#816c50;
---border:#e5d7bb;
-}
-
-body[data-theme="midnight"]{
---primary:#6366f1;
---secondary:#fbbf24;
---bg:#090d20;
---card:#171d36;
---text:#ffffff;
---muted:#cbd5e1;
---border:#303956;
-}
-
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 header{
+    background:#082653;
+    color:white;
+    border-bottom:5px solid #f5b629;
     position:sticky;
     top:0;
-    z-index:1000;
-    background:var(--card);
-    border-bottom:3px solid var(--secondary);
-    box-shadow:var(--shadow);
-    padding:13px 5%;
+    z-index:100;
 }
 
-.header-content{
-    max-width:1450px;
+.navbar{
+    max-width:1200px;
     margin:auto;
+    padding:13px 20px;
     display:flex;
-    align-items:center;
     justify-content:space-between;
-    gap:18px;
+    align-items:center;
     flex-wrap:wrap;
+    gap:15px;
 }
 
 .brand{
@@ -161,24 +56,23 @@ header{
 }
 
 .brand img{
-    width:72px;
-    height:72px;
-    object-fit:cover;
+    width:65px;
+    height:65px;
     border-radius:50%;
-    border:3px solid var(--secondary);
+    border:3px solid #f5b629;
+    object-fit:cover;
 }
 
 .brand h1{
-    color:var(--primary);
     font-size:25px;
-    font-weight:900;
+    color:#fff;
 }
 
-.brand p{
-    color:var(--muted);
+.brand small{
+    display:block;
+    color:#f5b629;
+    letter-spacing:3px;
     font-size:11px;
-    letter-spacing:2px;
-    margin-top:4px;
 }
 
 nav{
@@ -188,542 +82,364 @@ nav{
 }
 
 nav a{
-    color:var(--text);
-    font-weight:700;
+    color:white;
+    text-decoration:none;
     font-size:14px;
+    font-weight:bold;
 }
 
 nav a:hover{
-    color:var(--primary);
+    color:#f5b629;
 }
 
-.controls{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-}
-
-.controls select{
-    padding:10px;
-    border:1px solid var(--border);
-    border-radius:9px;
-    background:var(--bg);
-    color:var(--text);
-    cursor:pointer;
-}
-
-/* =========================
-   HERO SECTION
-========================= */
+/* HERO */
 
 .hero{
-    min-height:440px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
+    min-height:470px;
     padding:65px 20px;
+    text-align:center;
+    color:white;
 
     background:
-    linear-gradient(120deg,#061d49ed,#0875d1df),
+    linear-gradient(120deg,rgba(3,24,57,.94),
+    rgba(0,87,160,.85)),
     url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600");
 
     background-size:cover;
     background-position:center;
-    color:white;
 }
 
-.hero-logo{
-    width:110px;
-    height:110px;
+.hero img{
+    width:125px;
+    height:125px;
     border-radius:50%;
-    border:4px solid #f5ae25;
     object-fit:cover;
+    border:4px solid #f5b629;
     margin-bottom:18px;
-    box-shadow:0 8px 30px #0005;
-}
-
-.hero-badge{
-    padding:9px 20px;
-    border:1px solid #ffffff80;
-    border-radius:30px;
-    background:#ffffff20;
-    margin-bottom:18px;
-    font-size:13px;
 }
 
 .hero h2{
-    font-size:48px;
-    font-weight:900;
-    margin-bottom:14px;
+    font-size:43px;
+    margin-bottom:12px;
 }
 
 .hero p{
     font-size:17px;
-    line-height:1.9;
     margin-bottom:25px;
 }
 
-.search{
-    width:min(620px,95%);
-    padding:17px 22px;
-    border:2px solid transparent;
-    border-radius:12px;
+.hero .motto{
+    color:#ffd36a;
+    font-weight:bold;
+}
+
+/* SEARCH */
+
+.search-box{
+    max-width:600px;
+    margin:25px auto 0;
+}
+
+.search-box input{
+    width:100%;
+    padding:16px 20px;
+    border:none;
     outline:none;
-    font-size:15px;
+    border-radius:12px;
+    font-size:16px;
 }
 
-.search:focus{
-    border-color:#f5ae25;
-}
-
-/* =========================
-   INTRODUCTION
-========================= */
+/* INTRO */
 
 .intro{
-    max-width:1200px;
-    width:90%;
-    margin:45px auto;
+    max-width:1100px;
+    margin:40px auto;
     padding:30px;
-    background:var(--card);
-    border-left:5px solid var(--secondary);
-    border-radius:16px;
-    box-shadow:var(--shadow);
+    background:white;
+    border-radius:15px;
+    border-left:6px solid #f5b629;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
 }
 
 .intro h2{
-    color:var(--primary);
-    margin-bottom:14px;
+    color:#082653;
+    margin-bottom:10px;
 }
 
-.intro p{
-    color:var(--muted);
-    line-height:2;
-}
-
-/* =========================
-   CATEGORY SECTIONS
-========================= */
+/* SECTION */
 
 .container{
-    width:90%;
-    max-width:1300px;
-    margin:60px auto;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
 }
 
 .section-heading{
-    margin-bottom:30px;
+    text-align:center;
+    margin:35px 0;
 }
 
 .section-heading h2{
-    font-size:29px;
-    color:var(--primary);
-    margin-bottom:10px;
+    color:#082653;
+    font-size:30px;
 }
 
 .section-heading p{
-    color:var(--muted);
-    line-height:1.8;
+    color:#64748b;
 }
 
+/* CATEGORY */
+
 .category{
-    margin-bottom:55px;
+    margin-bottom:45px;
 }
 
 .category-title{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:16px 20px;
-    background:var(--card);
-    border-left:5px solid var(--secondary);
-    border-radius:12px;
-    margin-bottom:22px;
-    box-shadow:var(--shadow);
-}
-
-.category-title h3{
-    color:var(--primary);
+    background:#082653;
+    color:white;
+    padding:17px 22px;
+    border-left:6px solid #f5b629;
+    border-radius:10px;
+    margin-bottom:20px;
     font-size:21px;
 }
 
-.subject-grid{
+.grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:20px;
 }
 
-.subject-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-bottom:4px solid var(--secondary);
-    border-radius:15px;
+/* CARDS */
+
+.card{
+    background:white;
     padding:23px;
-    box-shadow:var(--shadow);
+    border-radius:14px;
+    border:1px solid #e1e8f0;
+    border-bottom:4px solid #f5b629;
+    box-shadow:0 7px 20px rgba(0,0,0,.05);
     transition:.3s;
 }
 
-.subject-card:hover{
+.card:hover{
     transform:translateY(-7px);
-    border-bottom-color:var(--primary);
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
 }
 
-.subject-icon{
-    font-size:38px;
-    margin-bottom:13px;
-}
-
-.subject-card h4{
-    font-size:18px;
+.card .icon{
+    font-size:36px;
     margin-bottom:10px;
-    color:var(--text);
 }
 
-.subject-card p{
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.8;
-    min-height:65px;
-    margin-bottom:17px;
+.card h3{
+    color:#082653;
+    font-size:18px;
+    margin-bottom:8px;
 }
 
-.learn-btn{
+.card p{
+    font-size:14px;
+    color:#64748b;
+}
+
+.card span{
     display:inline-block;
-    background:var(--primary);
-    color:white;
-    padding:10px 17px;
-    border-radius:8px;
-    font-weight:700;
-    font-size:13px;
+    margin-top:13px;
+    background:#eaf3ff;
+    color:#075db7;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
 }
 
-.learn-btn:hover{
-    background:var(--secondary);
-    color:#17243a;
-}
-
-.empty{
-    display:none;
-    padding:30px;
-    text-align:center;
-    color:var(--muted);
-    background:var(--card);
-    border-radius:12px;
-}
-
-/* =========================
-   FEATURES
-========================= */
+/* FEATURES */
 
 .features{
-    width:90%;
-    max-width:1250px;
-    margin:70px auto;
+    background:#e8eff9;
+    padding:55px 20px;
+    margin-top:40px;
 }
 
 .feature-grid{
+    max-width:1100px;
+    margin:30px auto 0;
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
     gap:20px;
 }
 
-.feature-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    padding:28px;
-    border-radius:15px;
+.feature{
+    background:white;
+    padding:25px;
     text-align:center;
-    box-shadow:var(--shadow);
+    border-radius:13px;
+    box-shadow:0 5px 18px #0000000c;
 }
 
-.feature-card span{
-    font-size:40px;
+.feature h3{
+    color:#082653;
+    margin:10px 0;
 }
 
-.feature-card h3{
-    color:var(--primary);
-    margin:14px 0;
-}
+/* DEVELOPER */
 
-.feature-card p{
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.8;
-}
-
-/* =========================
-   DEVELOPER
-========================= */
-
-.developer-section{
-    background:var(--card);
-    padding:75px 5%;
-    margin-top:80px;
-}
-
-.dev-heading{
-    text-align:center;
-    margin-bottom:40px;
-}
-
-.dev-heading h2{
-    color:var(--primary);
-    font-size:34px;
-}
-
-.dev-heading p{
-    color:var(--muted);
-    margin-top:10px;
+.developer{
+    padding:65px 20px;
 }
 
 .dev-card{
-    max-width:1050px;
-    margin:auto;
+    max-width:950px;
+    margin:30px auto;
+    background:white;
+    border-radius:20px;
     padding:30px;
-    background:var(--bg);
-    border:1px solid var(--border);
-    border-radius:22px;
-    display:flex;
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:35px;
     align-items:center;
-    gap:40px;
-    flex-wrap:wrap;
-    box-shadow:var(--shadow);
+    box-shadow:0 10px 35px #00000012;
 }
 
-.dev-photo{
-    width:290px;
-    height:390px;
+.dev-card img{
+    width:100%;
+    height:350px;
     object-fit:cover;
     object-position:center top;
-    border:5px solid var(--secondary);
-    border-radius:16px;
+    border:4px solid #f5b629;
+    border-radius:15px;
 }
 
-.dev-info{
-    flex:1;
-    min-width:250px;
+.dev-card h2{
+    color:#082653;
+    font-size:34px;
+}
+
+.dev-card h3{
+    color:#075db7;
+    margin:8px 0 15px;
+}
+
+.dev-card p{
+    color:#64748b;
 }
 
 .dev-badge{
     display:inline-block;
-    background:var(--primary);
-    color:white;
-    padding:9px 17px;
-    border-radius:30px;
+    padding:7px 14px;
+    background:#eaf3ff;
+    color:#075db7;
+    border-radius:20px;
     font-size:12px;
-    font-weight:800;
-    margin-bottom:18px;
+    font-weight:bold;
 }
 
-.dev-info h2{
-    font-size:35px;
-    color:var(--primary);
-    margin-bottom:12px;
-}
-
-.dev-info h3{
-    margin-bottom:18px;
-}
-
-.dev-info p{
-    color:var(--muted);
-    line-height:2;
-    font-size:14px;
-}
-
-.skills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:22px;
-}
-
-.skills span{
-    padding:10px 13px;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:8px;
-    font-size:12px;
-}
-
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer{
-    background:#07152d;
+    background:#061a39;
     color:white;
-    padding:50px 20px;
     text-align:center;
+    padding:40px 20px;
 }
 
-.footer-brand{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:15px;
-    margin-bottom:18px;
-}
-
-.footer-brand img{
+footer img{
     width:65px;
     height:65px;
-    object-fit:cover;
     border-radius:50%;
-    border:3px solid #f5ae25;
+    border:3px solid #f5b629;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+footer h2{
+    color:#f5b629;
 }
 
 footer p{
-    color:#cbd5e1;
-    line-height:2;
+    color:#d4deed;
+    margin:7px;
 }
 
-footer hr{
-    max-width:750px;
-    margin:25px auto;
-    border:0;
-    border-top:1px solid #ffffff30;
+footer .motto{
+    color:#ffd36a;
+    font-weight:bold;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* RESPONSIVE */
 
-@media(max-width:900px){
+@media(max-width:750px){
 
-    .header-content{
+    .navbar{
         justify-content:center;
     }
 
     nav{
         justify-content:center;
+        gap:13px;
     }
 
-    .controls{
-        justify-content:center;
+    .hero h2{
+        font-size:31px;
     }
 
     .dev-card{
-        justify-content:center;
+        grid-template-columns:1fr;
         text-align:center;
     }
 
-    .skills{
-        justify-content:center;
+    .dev-card img{
+        max-width:280px;
+        margin:auto;
     }
+
 }
 
-@media(max-width:600px){
+@media(max-width:450px){
 
     .brand h1{
         font-size:21px;
     }
 
-    .brand img{
-        width:58px;
-        height:58px;
+    .hero{
+        padding:45px 15px;
     }
 
     .hero h2{
-        font-size:32px;
-    }
-
-    .hero p{
-        font-size:14px;
-    }
-
-    .hero-logo{
-        width:90px;
-        height:90px;
-    }
-
-    .dev-photo{
-        width:230px;
-        height:320px;
-    }
-
-    .dev-info h2{
         font-size:27px;
     }
 
-    .category-title h3{
+    .category-title{
         font-size:17px;
     }
-}
 
+}
 </style>
 </head>
 
-<body data-theme="default">
+<body>
 
 <!-- HEADER -->
 
 <header>
-<div class="header-content">
+<div class="navbar">
 
     <div class="brand">
-        <img src="logo.png" alt="ज्ञान संसार लोगो">
+        <img src="assets/logo.png" alt="ज्ञान संसार लोगो">
+
         <div>
             <h1>ज्ञान संसार</h1>
-            <p>GYAAN SANSAR</p>
-            <p>सिकौँ • बुझौँ • अघि बढौँ</p>
+            <small>GYAAN SANSAR</small>
         </div>
     </div>
 
     <nav>
-        <a href="#home" data-t="home">गृहपृष्ठ</a>
-        <a href="#subjects" data-t="subjects">विषयहरू</a>
-        <a href="#features" data-t="features">विशेषताहरू</a>
-        <a href="#developer" data-t="developer">विकासकर्ता</a>
+        <a href="#home">गृहपृष्ठ</a>
+        <a href="#subjects">सिकाइका विषय</a>
+        <a href="#features">विशेषताहरू</a>
+        <a href="#developer">विकासकर्ता</a>
     </nav>
-
-    <div class="controls">
-
-        <select id="language" onchange="changeLanguage()">
-            <option value="ne">🇳🇵 नेपाली</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="hi">🇮🇳 हिन्दी</option>
-            <option value="es">🇪🇸 Español</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="zh">🇨🇳 Chinese</option>
-            <option value="ja">🇯🇵 Japanese</option>
-            <option value="ko">🇰🇷 Korean</option>
-            <option value="ar">🇸🇦 Arabic</option>
-            <option value="pt">🇧🇷 Portuguese</option>
-            <option value="ru">🇷🇺 Russian</option>
-            <option value="bn">🇧🇩 Bengali</option>
-            <option value="ur">🇵🇰 Urdu</option>
-            <option value="it">🇮🇹 Italian</option>
-            <option value="tr">🇹🇷 Turkish</option>
-            <option value="th">🇹🇭 Thai</option>
-            <option value="id">🇮🇩 Indonesian</option>
-            <option value="vi">🇻🇳 Vietnamese</option>
-            <option value="sw">🌍 Swahili</option>
-        </select>
-
-        <select id="theme" onchange="changeTheme()">
-            <option value="default">🌐 Default</option>
-            <option value="dark">🌙 Dark</option>
-            <option value="blue">🔵 Blue</option>
-            <option value="green">🟢 Green</option>
-            <option value="pink">🌸 Pink</option>
-            <option value="purple">🟣 Purple</option>
-            <option value="orange">🟠 Orange</option>
-            <option value="red">🔴 Red</option>
-            <option value="ocean">🌊 Ocean</option>
-            <option value="forest">🌳 Forest</option>
-            <option value="rose">🌹 Rose</option>
-            <option value="yellow">🌞 Yellow</option>
-            <option value="skyblue">☁️ Sky Blue</option>
-            <option value="royal">👑 Royal</option>
-            <option value="sepia">📜 Sepia</option>
-            <option value="midnight">🌌 Midnight</option>
-        </select>
-
-    </div>
 
 </div>
 </header>
@@ -732,60 +448,298 @@ footer hr{
 
 <section class="hero" id="home">
 
-    <img src="logo.png" class="hero-logo" alt="Gyaan Sansar Logo">
+    <img src="assets/logo.png" alt="ज्ञान संसार">
 
-    <span class="hero-badge">🎓 DIGITAL LEARNING PLATFORM</span>
+    <h2>ज्ञान संसारमा स्वागत छ</h2>
 
-    <h2 id="heroTitle">ज्ञान संसारमा स्वागत छ</h2>
-
-    <p id="heroDesc">
-        सिकौँ • बुझौँ • अघि बढौँ
-        <br>
-        ज्ञान नै हाम्रो भविष्यको आधार हो।
+    <p>
+        ज्ञान, विज्ञान, प्रविधि र जीवन उपयोगी सीप सिक्ने
+        तपाईंको आफ्नै डिजिटल संसार।
     </p>
 
-    <input
-        class="search"
+    <p class="motto">
+        सिकौँ • बुझौँ • अघि बढौँ
+    </p>
+
+    <div class="search-box">
+        <input
         type="search"
         id="search"
-        placeholder="🔍 यहाँ आफ्नो विषय खोज्नुहोस्..."
-        oninput="searchSubjects()">
+        placeholder="🔍 आफ्नो मनपर्ने विषय खोज्नुहोस्..."
+        >
+    </div>
 
 </section>
 
-<!-- INTRODUCTION -->
+<!-- INTRO -->
 
 <section class="intro">
-
     <h2>📚 हाम्रो ज्ञान संसार</h2>
 
     <p>
-        ज्ञान संसार एउटा आधुनिक डिजिटल शैक्षिक प्लेटफर्म हो।
-        यहाँ विद्यार्थीहरूले विद्यालय तथा आधारभूत शिक्षा,
-        विज्ञान तथा प्रविधि, कम्प्युटर तथा डिजिटल सीप,
-        सामान्य ज्ञान तथा समाज र जीवन उपयोगी व्यावहारिक
-        ज्ञानका विषयहरू सिक्न सक्छन्।
-        हाम्रो उद्देश्य सबैका लागि गुणस्तरीय सिकाइलाई
-        सरल, सहज र पहुँचयोग्य बनाउनु हो।
+        ज्ञान संसार विद्यार्थी, शिक्षक तथा ज्ञान हासिल गर्न
+        चाहने सबैका लागि तयार गरिएको डिजिटल सिकाइ प्लेटफर्म हो।
+        यहाँ विभिन्न विषयका उपयोगी ज्ञान, सूचना र सीपहरू
+        एउटै स्थानमा व्यवस्थित गरिएको छ।
     </p>
-
 </section>
 
-<!-- SUBJECTS -->
+<!-- FIVE MAIN CATEGORIES -->
 
 <main class="container" id="subjects">
 
-    <div class="section-heading">
-        <h2>🎓 हाम्रो Learning Categories</h2>
-        <p>तलका पाँच मुख्य समूहबाट आफ्नो सिकाइ यात्रा सुरु गर्नुहोस्।</p>
-    </div>
+<div class="section-heading">
+    <h2>हाम्रा मुख्य सिकाइ क्षेत्रहरू</h2>
+    <p>आफ्नो रुचिअनुसार विषय छान्नुहोस् र सिकाइ सुरु गर्नुहोस्।</p>
+</div>
 
-    <div id="categoryContainer"></div>
+<div id="categoryArea">
 
-    <div class="empty" id="empty">
-        <h3>😕 विषय भेटिएन!</h3>
-        <p>अर्को शब्द प्रयोग गरेर खोज्नुहोस्।</p>
-    </div>
+<!-- 1 -->
+
+<section class="category">
+
+<h2 class="category-title">
+📚 १. विद्यालय तथा आधारभूत शिक्षा
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">📖</div>
+<h3>नेपाली भाषा तथा व्याकरण</h3>
+<p>नेपाली भाषा, शब्द र व्याकरणको ज्ञान।</p>
+<span>विषय १</span>
+</div>
+
+<div class="card">
+<div class="icon">🔤</div>
+<h3>अंग्रेजी भाषा</h3>
+<p>English Grammar, Vocabulary र Speaking।</p>
+<span>विषय २</span>
+</div>
+
+<div class="card">
+<div class="icon">📐</div>
+<h3>गणित</h3>
+<p>अंकगणित, बीजगणित र ज्यामिति।</p>
+<span>विषय ३</span>
+</div>
+
+<div class="card">
+<div class="icon">📝</div>
+<h3>सामाजिक शिक्षा</h3>
+<p>समाज, संस्कृति र नागरिकताको ज्ञान।</p>
+<span>विषय ४</span>
+</div>
+
+<div class="card">
+<div class="icon">📚</div>
+<h3>साहित्य तथा पठन</h3>
+<p>कथा, कविता, निबन्ध र पठन सीप।</p>
+<span>विषय ५</span>
+</div>
+
+</div>
+</section>
+
+<!-- 2 -->
+
+<section class="category">
+
+<h2 class="category-title">
+🔬 २. विज्ञान तथा प्रविधि
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">⚛️</div>
+<h3>भौतिक विज्ञान</h3>
+<p>बल, गति, ऊर्जा र प्रकाशको अध्ययन।</p>
+<span>विषय ६</span>
+</div>
+
+<div class="card">
+<div class="icon">🧪</div>
+<h3>रसायन विज्ञान</h3>
+<p>पदार्थ, तत्व र रासायनिक परिवर्तन।</p>
+<span>विषय ७</span>
+</div>
+
+<div class="card">
+<div class="icon">🧬</div>
+<h3>जीव विज्ञान</h3>
+<p>वनस्पति, जीवजन्तु र जीवन प्रक्रिया।</p>
+<span>विषय ८</span>
+</div>
+
+<div class="card">
+<div class="icon">🤖</div>
+<h3>कृत्रिम बुद्धिमत्ता</h3>
+<p>AI प्रविधि र यसको उपयोग।</p>
+<span>विषय ९</span>
+</div>
+
+<div class="card">
+<div class="icon">🌱</div>
+<h3>वातावरण विज्ञान</h3>
+<p>प्रकृति र वातावरण संरक्षण।</p>
+<span>विषय १०</span>
+</div>
+
+</div>
+</section>
+
+<!-- 3 -->
+
+<section class="category">
+
+<h2 class="category-title">
+💻 ३. कम्प्युटर तथा डिजिटल सीप
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🖥️</div>
+<h3>कम्प्युटर शिक्षा</h3>
+<p>कम्प्युटरका आधारभूत ज्ञान र प्रयोग।</p>
+<span>विषय ११</span>
+</div>
+
+<div class="card">
+<div class="icon">🐍</div>
+<h3>Python Programming</h3>
+<p>Python Coding र Programming अभ्यास।</p>
+<span>विषय १२</span>
+</div>
+
+<div class="card">
+<div class="icon">🌐</div>
+<h3>वेबसाइट निर्माण</h3>
+<p>HTML, CSS र JavaScript सिकाइ।</p>
+<span>विषय १३</span>
+</div>
+
+<div class="card">
+<div class="icon">🔐</div>
+<h3>साइबर सुरक्षा</h3>
+<p>अनलाइन सुरक्षा र डिजिटल गोपनीयता।</p>
+<span>विषय १४</span>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>मोबाइल एप विकास</h3>
+<p>Android तथा Mobile App Development।</p>
+<span>विषय १५</span>
+</div>
+
+</div>
+</section>
+
+<!-- 4 -->
+
+<section class="category">
+
+<h2 class="category-title">
+🌍 ४. मानव तथा समाज
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>मनोविज्ञान</h3>
+<p>मानव सोच, व्यवहार र भावनाको अध्ययन।</p>
+<span>विषय १६</span>
+</div>
+
+<div class="card">
+<div class="icon">🏛️</div>
+<h3>मानव अधिकार</h3>
+<p>मानव अधिकार र समानताको ज्ञान।</p>
+<span>विषय १७</span>
+</div>
+
+<div class="card">
+<div class="icon">🇳🇵</div>
+<h3>नेपालको इतिहास</h3>
+<p>नेपालको इतिहास र सांस्कृतिक सम्पदा।</p>
+<span>विषय १८</span>
+</div>
+
+<div class="card">
+<div class="icon">🗺️</div>
+<h3>भूगोल</h3>
+<p>नेपाल तथा विश्वको भौगोलिक परिचय।</p>
+<span>विषय १९</span>
+</div>
+
+<div class="card">
+<div class="icon">🌐</div>
+<h3>विश्व समाज तथा संस्कृति</h3>
+<p>विभिन्न देशका समाज र संस्कृतिहरू।</p>
+<span>विषय २०</span>
+</div>
+
+</div>
+</section>
+
+<!-- 5 -->
+
+<section class="category">
+
+<h2 class="category-title">
+🚀 ५. जीवन उपयोगी तथा विविध ज्ञान
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">💰</div>
+<h3>आर्थिक साक्षरता</h3>
+<p>बचत, बजेट र पैसाको व्यवस्थापन।</p>
+<span>विषय २१</span>
+</div>
+
+<div class="card">
+<div class="icon">💡</div>
+<h3>उद्यमशीलता</h3>
+<p>व्यवसाय र नयाँ विचार विकास।</p>
+<span>विषय २२</span>
+</div>
+
+<div class="card">
+<div class="icon">🎤</div>
+<h3>सञ्चार तथा नेतृत्व</h3>
+<p>बोल्ने कला र नेतृत्व विकास।</p>
+<span>विषय २३</span>
+</div>
+
+<div class="card">
+<div class="icon">⏰</div>
+<h3>समय व्यवस्थापन</h3>
+<p>समयको सदुपयोग र योजना निर्माण।</p>
+<span>विषय २४</span>
+</div>
+
+<div class="card">
+<div class="icon">🌟</div>
+<h3>व्यक्तित्व विकास</h3>
+<p>आत्मविश्वास र सकारात्मक सोच।</p>
+<span>विषय २५</span>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<p id="noResults" style="display:none;text-align:center;padding:25px;">
+माफ गर्नुहोस्! खोजिएको विषय भेटिएन।
+</p>
 
 </main>
 
@@ -793,88 +747,82 @@ footer hr{
 
 <section class="features" id="features">
 
-    <div class="section-heading">
-        <h2>✨ ज्ञान संसारका विशेषताहरू</h2>
-        <p>सजिलो, आधुनिक र व्यवस्थित डिजिटल सिकाइ।</p>
-    </div>
+<div class="section-heading">
+<h2>ज्ञान संसारका विशेषताहरू</h2>
+<p>सजिलो र व्यवस्थित डिजिटल सिकाइ अनुभव।</p>
+</div>
 
-    <div class="feature-grid">
+<div class="feature-grid">
 
-        <div class="feature-card">
-            <span>📚</span>
-            <h3>२५ Learning Topics</h3>
-            <p>पाँच मुख्य समूहमा विभाजित २५ महत्वपूर्ण सिकाइका विषय।</p>
-        </div>
+<div class="feature">
+<h2>📚</h2>
+<h3>२५ सिकाइ विषय</h3>
+<p>पाँच मुख्य क्षेत्रमा व्यवस्थित विषयहरू।</p>
+</div>
 
-        <div class="feature-card">
-            <span>🌐</span>
-            <h3>२० Languages</h3>
-            <p>आफ्नो रुचिअनुसार वेबसाइटको भाषा परिवर्तन गर्नुहोस्।</p>
-        </div>
+<div class="feature">
+<h2>🔍</h2>
+<h3>Search System</h3>
+<p>आवश्यक विषय सजिलै खोज्न सकिने।</p>
+</div>
 
-        <div class="feature-card">
-            <span>🎨</span>
-            <h3>१५ Themes</h3>
-            <p>आफ्नो मनपर्ने रंग र Theme छान्नुहोस्।</p>
-        </div>
+<div class="feature">
+<h2>📱</h2>
+<h3>Mobile Friendly</h3>
+<p>मोबाइल र कम्प्युटर दुवैमा सहज।</p>
+</div>
 
-        <div class="feature-card">
-            <span>📱</span>
-            <h3>Responsive Website</h3>
-            <p>मोबाइल, ट्याब्लेट र कम्प्युटरमा प्रयोग गर्न सकिने।</p>
-        </div>
+<div class="feature">
+<h2>🎓</h2>
+<h3>Digital Learning</h3>
+<p>नयाँ ज्ञान र सीप सिक्ने प्लेटफर्म।</p>
+</div>
 
-    </div>
-
+</div>
 </section>
 
 <!-- DEVELOPER -->
 
-<section class="developer-section" id="developer">
+<section class="developer" id="developer">
 
-    <div class="dev-heading">
-        <h2>👨‍💻 हाम्रो Developer</h2>
-        <p>Meet the Founder Behind GYAAN SANSAR</p>
-    </div>
+<div class="section-heading">
+<h2>विकासकर्ताको परिचय</h2>
+<p>Meet The Developer</p>
+</div>
 
-    <div class="dev-card">
+<div class="dev-card">
 
-        <img
-            src="aayush.png"
-            class="dev-photo"
-            alt="Aayush Jaishi Developer Photo">
+<img src="assets/aayush.png"
+alt="Aayush Jaishi">
 
-        <div class="dev-info">
+<div>
 
-            <span class="dev-badge">FOUNDER & DEVELOPER</span>
+<span class="dev-badge">
+FOUNDER & DEVELOPER
+</span>
 
-            <h2>AAYUSH JAISHI</h2>
+<h2>AAYUSH JAISHI</h2>
 
-            <h3>Founder of ज्ञान संसार</h3>
+<h3>ज्ञान संसारका संस्थापक तथा विकासकर्ता</h3>
 
-            <p>
-                नमस्कार! म Aayush Jaishi, ज्ञान संसारको
-                Founder तथा Developer हुँ।
+<p>
+नमस्कार! म Aayush Jaishi हुँ।
+ज्ञान संसार विद्यार्थी तथा ज्ञान हासिल गर्न चाहने
+सबै व्यक्तिका लागि उपयोगी डिजिटल सिकाइ
+प्लेटफर्म निर्माण गर्ने उद्देश्यले सुरु गरिएको
+परियोजना हो।
+</p>
 
-                ज्ञान संसार निर्माण गर्नुको मुख्य उद्देश्य
-                विद्यार्थी तथा ज्ञान हासिल गर्न चाहने व्यक्तिहरूलाई
-                एउटै प्लेटफर्मबाट विभिन्न विषयहरू सिक्ने अवसर प्रदान
-                गर्नु हो।
+<br>
 
-                सिकाइ, प्रविधि र सिर्जनशीलताको माध्यमबाट
-                डिजिटल शिक्षालाई अगाडि बढाउनु मेरो लक्ष्य हो।
-            </p>
+<p>
+मेरो उद्देश्य प्रविधि, शिक्षा र सिर्जनशीलताको
+माध्यमबाट सबैलाई नयाँ ज्ञान हासिल गर्न
+प्रोत्साहित गर्नु हो।
+</p>
 
-            <div class="skills">
-                <span>💻 Web Development</span>
-                <span>🤖 Artificial Intelligence</span>
-                <span>📚 Education</span>
-                <span>🌐 Technology</span>
-            </div>
-
-        </div>
-
-    </div>
+</div>
+</div>
 
 </section>
 
@@ -882,493 +830,69 @@ footer hr{
 
 <footer>
 
-    <div class="footer-brand">
-        <img src="logo.png" alt="ज्ञान संसार">
-        <h2>ज्ञान संसार</h2>
-    </div>
+<img src="assets/logo.png" alt="ज्ञान संसार">
 
-    <p>GYAAN SANSAR</p>
-    <p>सिकौँ • बुझौँ • अघि बढौँ</p>
+<h2>ज्ञान संसार</h2>
 
-    <hr>
+<p>GYAAN SANSAR</p>
 
-    <p>Learn Today, Lead Tomorrow.</p>
+<p class="motto">
+सिकौँ • बुझौँ • अघि बढौँ
+</p>
 
-    <p>Developed by AAYUSH JAISHI</p>
+<p>Developed by AAYUSH JAISHI</p>
 
-    <p>© 2026 GYAAN SANSAR. All Rights Reserved.</p>
+<p>
+© <span id="year"></span> GYAAN SANSAR.
+All Rights Reserved.
+</p>
 
 </footer>
 
+<!-- JAVASCRIPT SEARCH -->
+
 <script>
 
-/* =========================
-   25 LEARNING TOPICS
-========================= */
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+const categories = document.querySelectorAll(".category");
+const noResults = document.getElementById("noResults");
 
-const categories = [
+search.addEventListener("input", function(){
 
-{
-title:"📚 १. विद्यालय तथा आधारभूत शिक्षा",
-items:[
-["📖","नेपाली भाषा तथा व्याकरण","नेपाली भाषा, शब्द र व्याकरण सिक्नुहोस्।"],
-["🔤","अंग्रेजी भाषा तथा व्याकरण","English Grammar र Communication।"],
-["📐","गणित","अंकगणित, बीजगणित र ज्यामिति।"],
-["🔬","विज्ञान","विज्ञानका आधारभूत सिद्धान्तहरू।"],
-["🌏","सामाजिक शिक्षा","समाज, संस्कृति र सामाजिक ज्ञान।"]
-]
-},
+    let value = this.value.toLowerCase().trim();
+    let total = 0;
 
-{
-title:"🔬 २. विज्ञान तथा प्रविधि",
-items:[
-["⚛️","भौतिक विज्ञान","ऊर्जा, बल, गति र पदार्थ।"],
-["🧪","रसायन विज्ञान","तत्व, परमाणु र रासायनिक प्रतिक्रिया।"],
-["🧬","जीव विज्ञान","जीवजन्तु, वनस्पति र मानव शरीर।"],
-["🤖","कृत्रिम बुद्धिमत्ता","AI र Machine Learning को परिचय।"],
-["🌱","वातावरण विज्ञान","प्रकृति र वातावरण संरक्षण।"]
-]
-},
+    categories.forEach(category => {
 
-{
-title:"💻 ३. कम्प्युटर तथा डिजिटल सीप",
-items:[
-["💻","कम्प्युटर शिक्षा","कम्प्युटरका आधारभूत ज्ञान।"],
-["🐍","Python Programming","Python प्रोग्रामिङ सिक्नुहोस्।"],
-["🌐","Web Development","HTML, CSS र JavaScript।"],
-["🔐","Cybersecurity","डिजिटल सुरक्षा र सुरक्षित इन्टरनेट प्रयोग।"],
-["📱","Mobile App Development","मोबाइल एप निर्माणको परिचय।"]
-]
-},
+        let visible = 0;
 
-{
-title:"🌍 ४. सामान्य ज्ञान तथा समाज",
-items:[
-["📜","विश्व इतिहास","विश्वका ऐतिहासिक घटना र सभ्यता।"],
-["🇳🇵","नेपालको इतिहास","नेपालको इतिहास र महत्वपूर्ण घटना।"],
-["🗺️","भूगोल","विश्व र नेपालको भूगोल।"],
-["🧠","सामान्य ज्ञान","विभिन्न क्षेत्रका महत्वपूर्ण जानकारी।"],
-["🏛️","नागरिक शिक्षा तथा संविधान","नागरिक अधिकार र संविधान।"]
-]
-},
+        category.querySelectorAll(".card").forEach(card => {
 
-{
-title:"🚀 ५. जीवन उपयोगी तथा व्यावहारिक ज्ञान",
-items:[
-["💰","आर्थिक शिक्षा","बचत, बजेट र पैसाको व्यवस्थापन।"],
-["💡","उद्यमशीलता","व्यवसाय र नयाँ विचारको विकास।"],
-["🎤","सञ्चार तथा नेतृत्व विकास","बोल्ने कला र नेतृत्व क्षमता।"],
-["🌳","जलवायु परिवर्तन","जलवायु र वातावरणीय चुनौती।"],
-["🧠","मनोविज्ञान तथा व्यक्तित्व विकास","मानव व्यवहार र व्यक्तिगत विकास।"]
-]
-}
+            let text = card.innerText.toLowerCase();
 
-];
-
-
-/* =========================
-   SUBJECT DISPLAY
-========================= */
-
-function renderSubjects(){
-
-    const container=document.getElementById("categoryContainer");
-
-    container.innerHTML="";
-
-    let count=0;
-
-    categories.forEach((category,index)=>{
-
-        const section=document.createElement("section");
-
-        section.className="category";
-
-        const heading=document.createElement("div");
-
-        heading.className="category-title";
-
-        const h3=document.createElement("h3");
-
-        h3.textContent=category.title;
-
-        heading.appendChild(h3);
-
-        const grid=document.createElement("div");
-
-        grid.className="subject-grid";
-
-        category.items.forEach((item,i)=>{
-
-            count++;
-
-            const card=document.createElement("article");
-
-            card.className="subject-card";
-
-            card.dataset.search=(item[1]+" "+item[2]+" "+category.title).toLowerCase();
-
-            const icon=document.createElement("div");
-            icon.className="subject-icon";
-            icon.textContent=item[0];
-
-            const title=document.createElement("h4");
-            title.textContent=item[1];
-
-            const desc=document.createElement("p");
-            desc.textContent=item[2];
-
-            const link=document.createElement("a");
-            link.href="#";
-            link.className="learn-btn";
-            link.textContent="सिक्न सुरु गर्नुहोस् →";
-
-            link.addEventListener("click",function(e){
-                e.preventDefault();
-                alert(item[1]+" को पाठ्यसामग्री चाँडै उपलब्ध हुनेछ।");
-            });
-
-            card.append(icon,title,desc,link);
-
-            grid.appendChild(card);
+            if(text.includes(value)){
+                card.style.display = "block";
+                visible++;
+                total++;
+            }else{
+                card.style.display = "none";
+            }
 
         });
 
-        section.append(heading,grid);
-
-        container.appendChild(section);
-
-    });
-
-}
-
-renderSubjects();
-
-
-/* =========================
-   LIVE SEARCH
-========================= */
-
-function searchSubjects(){
-
-    const query=document.getElementById("search")
-    .value.trim().toLowerCase();
-
-    const cards=document.querySelectorAll(".subject-card");
-
-    const sections=document.querySelectorAll(".category");
-
-    let found=0;
-
-    cards.forEach(card=>{
-
-        const match=card.dataset.search.includes(query);
-
-        card.style.display=match?"block":"none";
-
-        if(match) found++;
+        category.style.display =
+        visible > 0 ? "block" : "none";
 
     });
 
-    sections.forEach(section=>{
-
-        const visible=section.querySelectorAll(
-            '.subject-card:not([style*="display: none"])'
-        ).length;
-
-        section.style.display=visible?"block":"none";
-
-    });
-
-    document.getElementById("empty").style.display=
-    found===0?"block":"none";
-
-}
-
-
-/* =========================
-   THEME CHANGE
-========================= */
-
-function changeTheme(){
-
-    const theme=document.getElementById("theme").value;
-
-    document.body.dataset.theme=theme;
-
-    localStorage.setItem("gyaanTheme",theme);
-
-}
-
-
-/* =========================
-   LANGUAGE SYSTEM
-========================= */
-
-const translations={
-
-ne:{
-home:"गृहपृष्ठ",
-subjects:"विषयहरू",
-features:"विशेषताहरू",
-developer:"विकासकर्ता",
-hero:"ज्ञान संसारमा स्वागत छ",
-desc:"सिकौँ • बुझौँ • अघि बढौँ",
-search:"🔍 यहाँ आफ्नो विषय खोज्नुहोस्..."
-},
-
-en:{
-home:"Home",
-subjects:"Subjects",
-features:"Features",
-developer:"Developer",
-hero:"Welcome to GYAAN SANSAR",
-desc:"Learn • Explore • Grow",
-search:"🔍 Search your subject..."
-},
-
-hi:{
-home:"होम",
-subjects:"विषय",
-features:"विशेषताएँ",
-developer:"डेवलपर",
-hero:"ज्ञान संसार में आपका स्वागत है",
-desc:"सीखें • समझें • आगे बढ़ें",
-search:"🔍 विषय खोजें..."
-},
-
-es:{
-home:"Inicio",
-subjects:"Materias",
-features:"Características",
-developer:"Desarrollador",
-hero:"Bienvenido a GYAAN SANSAR",
-desc:"Aprende • Explora • Crece",
-search:"🔍 Buscar materia..."
-},
-
-fr:{
-home:"Accueil",
-subjects:"Matières",
-features:"Fonctionnalités",
-developer:"Développeur",
-hero:"Bienvenue sur GYAAN SANSAR",
-desc:"Apprendre • Explorer • Grandir",
-search:"🔍 Rechercher..."
-},
-
-de:{
-home:"Startseite",
-subjects:"Fächer",
-features:"Funktionen",
-developer:"Entwickler",
-hero:"Willkommen bei GYAAN SANSAR",
-desc:"Lernen • Entdecken • Wachsen",
-search:"🔍 Fach suchen..."
-},
-
-zh:{
-home:"首页",
-subjects:"科目",
-features:"功能",
-developer:"开发者",
-hero:"欢迎来到知识世界",
-desc:"学习 • 探索 • 成长",
-search:"🔍 搜索科目..."
-},
-
-ja:{
-home:"ホーム",
-subjects:"科目",
-features:"特徴",
-developer:"開発者",
-hero:"知識の世界へようこそ",
-desc:"学ぶ • 探索する • 成長する",
-search:"🔍 科目を検索..."
-},
-
-ko:{
-home:"홈",
-subjects:"과목",
-features:"기능",
-developer:"개발자",
-hero:"지식의 세계에 오신 것을 환영합니다",
-desc:"배우기 • 탐험하기 • 성장하기",
-search:"🔍 과목 검색..."
-},
-
-ar:{
-home:"الرئيسية",
-subjects:"المواد",
-features:"الميزات",
-developer:"المطور",
-hero:"مرحباً بك في عالم المعرفة",
-desc:"تعلم • استكشف • تطور",
-search:"🔍 ابحث عن مادة..."
-},
-
-pt:{
-home:"Início",
-subjects:"Matérias",
-features:"Recursos",
-developer:"Desenvolvedor",
-hero:"Bem-vindo ao GYAAN SANSAR",
-desc:"Aprender • Explorar • Crescer",
-search:"🔍 Pesquisar..."
-},
-
-ru:{
-home:"Главная",
-subjects:"Предметы",
-features:"Возможности",
-developer:"Разработчик",
-hero:"Добро пожаловать в мир знаний",
-desc:"Учись • Исследуй • Расти",
-search:"🔍 Поиск..."
-},
-
-bn:{
-home:"হোম",
-subjects:"বিষয়",
-features:"বৈশিষ্ট্য",
-developer:"ডেভেলপার",
-hero:"জ্ঞান সংসারে স্বাগতম",
-desc:"শিখুন • জানুন • এগিয়ে যান",
-search:"🔍 বিষয় খুঁজুন..."
-},
-
-ur:{
-home:"صفحہ اول",
-subjects:"مضامین",
-features:"خصوصیات",
-developer:"ڈویلپر",
-hero:"علم کی دنیا میں خوش آمدید",
-desc:"سیکھیں • دریافت کریں • آگے بڑھیں",
-search:"🔍 تلاش کریں..."
-},
-
-it:{
-home:"Home",
-subjects:"Materie",
-features:"Caratteristiche",
-developer:"Sviluppatore",
-hero:"Benvenuto nel mondo della conoscenza",
-desc:"Impara • Esplora • Cresci",
-search:"🔍 Cerca..."
-},
-
-tr:{
-home:"Ana Sayfa",
-subjects:"Dersler",
-features:"Özellikler",
-developer:"Geliştirici",
-hero:"Bilgi Dünyasına Hoş Geldiniz",
-desc:"Öğren • Keşfet • Geliş",
-search:"🔍 Ders ara..."
-},
-
-th:{
-home:"หน้าแรก",
-subjects:"วิชา",
-features:"คุณสมบัติ",
-developer:"ผู้พัฒนา",
-hero:"ยินดีต้อนรับสู่โลกแห่งความรู้",
-desc:"เรียนรู้ • สำรวจ • เติบโต",
-search:"🔍 ค้นหาวิชา..."
-},
-
-id:{
-home:"Beranda",
-subjects:"Mata Pelajaran",
-features:"Fitur",
-developer:"Pengembang",
-hero:"Selamat datang di dunia pengetahuan",
-desc:"Belajar • Jelajahi • Berkembang",
-search:"🔍 Cari..."
-},
-
-vi:{
-home:"Trang chủ",
-subjects:"Môn học",
-features:"Tính năng",
-developer:"Nhà phát triển",
-hero:"Chào mừng đến với thế giới tri thức",
-desc:"Học hỏi • Khám phá • Phát triển",
-search:"🔍 Tìm kiếm..."
-},
-
-sw:{
-home:"Nyumbani",
-subjects:"Masomo",
-features:"Vipengele",
-developer:"Msanidi",
-hero:"Karibu katika ulimwengu wa maarifa",
-desc:"Jifunze • Chunguza • Kua",
-search:"🔍 Tafuta..."
-}
-
-};
-
-
-/* =========================
-   APPLY LANGUAGE
-========================= */
-
-function changeLanguage(){
-
-    const lang=document.getElementById("language").value;
-
-    const t=translations[lang]||translations.ne;
-
-    document.querySelectorAll("[data-t]").forEach(el=>{
-
-        el.textContent=t[el.dataset.t];
-
-    });
-
-    document.getElementById("heroTitle").textContent=t.hero;
-
-    document.getElementById("heroDesc").textContent=t.desc;
-
-    document.getElementById("search").placeholder=t.search;
-
-    document.documentElement.lang=lang;
-
-    document.documentElement.dir=
-    ["ar","ur"].includes(lang)?"rtl":"ltr";
-
-    localStorage.setItem("gyaanLanguage",lang);
-
-}
-
-
-/* =========================
-   LOAD SAVED SETTINGS
-========================= */
-
-window.addEventListener("DOMContentLoaded",()=>{
-
-    const savedTheme=localStorage.getItem("gyaanTheme");
-
-    const savedLanguage=localStorage.getItem("gyaanLanguage");
-
-    if(savedTheme){
-
-        document.getElementById("theme").value=savedTheme;
-
-        changeTheme();
-
-    }
-
-    if(savedLanguage){
-
-        document.getElementById("language").value=savedLanguage;
-
-        changeLanguage();
-
-    }
+    noResults.style.display =
+    total > 0 ? "none" : "block";
 
 });
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
 
 </script>
 
