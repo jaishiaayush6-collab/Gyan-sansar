@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>विद्यालय तथा आधारभूत ज्ञान | ज्ञान संसार</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#0878d1;
+--bg:#f2f7ff;
+--card:#ffffff;
+--text:#15375e;
+--navy:#001a35;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Noto Sans Devanagari',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+transition:.3s;
+}
+
+/* HEADER */
+
+header{
+background:#00172f;
+color:white;
+padding:12px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:15px;
+border-bottom:3px solid #00caff;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:25px;
+font-weight:800;
+}
+
+.logo img{
+width:60px;
+height:60px;
+border-radius:50%;
+border:2px solid #ffca28;
+object-fit:cover;
+}
+
+.logo span{
+color:#ffca28;
+}
+
+nav{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:14px;
+}
+
+nav a:hover{
+color:#00d9ff;
+}
+
+.controls{
+display:flex;
+gap:8px;
+}
+
+button,select{
+padding:9px 13px;
+border:0;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+padding:65px 15px;
+text-align:center;
+color:white;
+background:
+linear-gradient(120deg,#003b77,#0878d1,#00a6c7);
+position:relative;
+overflow:hidden;
+}
+
+.hero:before{
+content:"📚";
+position:absolute;
+font-size:180px;
+opacity:.08;
+left:5%;
+top:10px;
+}
+
+.hero h1{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:17px;
+line-height:2;
+}
+
+.hero-btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#ffca28;
+color:#00244b;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* SECTION */
+
+.section{
+padding:40px 5%;
+}
+
+.title{
+text-align:center;
+margin-bottom:30px;
+}
+
+.title h2{
+font-size:30px;
+color:#07539a;
+}
+
+.title p{
+margin-top:10px;
+color:#657b96;
+}
+
+/* SEARCH */
+
+.search{
+max-width:550px;
+margin:0 auto 30px;
+}
+
+.search input{
+width:100%;
+padding:15px 20px;
+border-radius:30px;
+border:1px solid #c4d8ec;
+outline:none;
+font-size:15px;
+}
+
+/* CLASS GRID */
+
+.class-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+}
+
+.class-card{
+background:var(--card);
+padding:25px 15px;
+text-align:center;
+border-radius:14px;
+box-shadow:0 4px 15px #0001;
+border-bottom:4px solid var(--primary);
+transition:.3s;
+}
+
+.class-card:hover{
+transform:translateY(-7px);
+box-shadow:0 10px 20px #0002;
+}
+
+.class-icon{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.class-card h3{
+font-size:19px;
+margin-bottom:8px;
+}
+
+.class-card p{
+font-size:13px;
+color:#71839a;
+}
+
+.class-card a{
+display:inline-block;
+margin-top:15px;
+padding:8px 20px;
+border-radius:20px;
+background:var(--primary);
+color:white;
+text-decoration:none;
+font-size:13px;
+}
+
+/* SUBJECTS */
+
+.subject-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.subject{
+padding:25px;
+border-radius:14px;
+background:var(--card);
+box-shadow:0 4px 12px #0001;
+display:flex;
+align-items:center;
+gap:18px;
+transition:.3s;
+}
+
+.subject:hover{
+transform:translateY(-5px);
+}
+
+.subject-icon{
+font-size:43px;
+}
+
+.subject h3{
+font-size:18px;
+margin-bottom:7px;
+}
+
+.subject p{
+font-size:13px;
+color:#71839a;
+line-height:1.8;
+}
+
+/* NOTICE */
+
+.notice{
+background:linear-gradient(120deg,#063b79,#0878d1);
+color:white;
+padding:30px;
+border-radius:15px;
+margin-top:35px;
+text-align:center;
+}
+
+.notice h2{
+margin-bottom:12px;
+}
+
+.notice p{
+line-height:2;
+}
+
+/* FOOTER */
+
+footer{
+background:#00172f;
+color:white;
+padding:35px 5% 15px;
+margin-top:40px;
+border-top:5px solid #087bce;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+footer h2{
+color:#ffca28;
+margin-bottom:12px;
+}
+
+footer p{
+font-size:14px;
+line-height:2;
+}
+
+footer a{
+color:white;
+text-decoration:none;
+}
+
+.copyright{
+text-align:center;
+border-top:1px solid #45617e;
+margin-top:25px;
+padding-top:15px;
+font-size:13px;
+}
+
+/* DARK MODE */
+
+body.dark{
+--bg:#08192c;
+--card:#102943;
+--text:#ffffff;
+}
+
+body.dark .title h2{
+color:#65caff;
+}
+
+body.dark .title p,
+body.dark .class-card p,
+body.dark .subject p{
+color:#c4d3e5;
+}
+
+body.dark .search input{
+background:#132d47;
+color:white;
+}
+
+/* BACK TO TOP */
+
+.top{
+position:fixed;
+bottom:20px;
+right:20px;
+width:45px;
+height:45px;
+border-radius:50%;
+background:#0878d1;
+color:white;
+font-size:22px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.class-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.subject-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:550px){
+
+header{
+justify-content:center;
+}
+
+nav{
+justify-content:center;
+}
+
+.class-grid,
+.subject-grid{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:29px;
+}
+
+.title h2{
+font-size:24px;
+}
+
+.footer-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+
+<img src="assets/logo.png" alt="ज्ञान संसार लोगो"
+onerror="this.style.display='none'">
+
+<div>ज्ञान <span>संसार</span></div>
+
+</div>
+
+<nav>
+
+<a href="index.html">🏠 गृहपृष्ठ</a>
+<a href="school.html">📚 विद्यालय</a>
+<a href="about.html">👥 हाम्रो बारेमा</a>
+<a href="contact.html">✉ सम्पर्क</a>
+
+</nav>
+
+<div class="controls">
+
+<button onclick="toggleDark()">🌙</button>
+
+<select onchange="changeTheme(this.value)">
+
+<option value="blue">Blue Theme</option>
+<option value="green">Green Theme</option>
+<option value="pink">Pink Theme</option>
+<option value="purple">Purple Theme</option>
+<option value="orange">Orange Theme</option>
+<option value="red">Red Theme</option>
+
+</select>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>📚 विद्यालय तथा आधारभूत ज्ञान</h1>
+
+<p>
+ज्ञान संसारमा तपाईंलाई हार्दिक स्वागत छ।
+</p>
+
+<p>
+कक्षा १ देखि १२ सम्मका शैक्षिक सामग्री,
+पाठ्यक्रम र उपयोगी अध्ययन सामग्रीहरू एउटै ठाउँमा।
+</p>
+
+<a href="#classes" class="hero-btn">
+अध्ययन सुरु गर्नुहोस् →
+</a>
+
+</section>
+
+<!-- CLASSES -->
+
+<section class="section" id="classes">
+
+<div class="title">
+
+<h2>🎓 कक्षागत अध्ययन</h2>
+
+<p>आफ्नो कक्षा छान्नुहोस् र अध्ययन सुरु गर्नुहोस्।</p>
+
+</div>
+
+<div class="search">
+
+<input type="text"
+id="search"
+placeholder="🔍 कक्षा वा विषय खोज्नुहोस्..."
+onkeyup="searchContent()">
+
+</div>
+
+<div class="class-grid" id="classGrid">
+
+<div class="class-card">
+<div class="class-icon">📘</div>
+<h3>कक्षा १</h3>
+<p>आधारभूत प्रारम्भिक शिक्षा</p>
+<a href="class-1.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📗</div>
+<h3>कक्षा २</h3>
+<p>आधारभूत ज्ञान तथा सीप</p>
+<a href="class-2.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📙</div>
+<h3>कक्षा ३</h3>
+<p>प्रारम्भिक शैक्षिक विकास</p>
+<a href="class-3.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📕</div>
+<h3>कक्षा ४</h3>
+<p>आधारभूत विषयगत अध्ययन</p>
+<a href="class-4.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📘</div>
+<h3>कक्षा ५</h3>
+<p>प्राथमिक तहको अध्ययन</p>
+<a href="class-5.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📗</div>
+<h3>कक्षा ६</h3>
+<p>माध्यमिक तहको प्रारम्भिक अध्ययन</p>
+<a href="class-6.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📙</div>
+<h3>कक्षा ७</h3>
+<p>विषयगत ज्ञान र अभ्यास</p>
+<a href="class-7.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📕</div>
+<h3>कक्षा ८</h3>
+<p>आधारभूत तहको अन्तिम तयारी</p>
+<a href="class-8.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📘</div>
+<h3>कक्षा ९</h3>
+<p>माध्यमिक तहको अध्ययन</p>
+<a href="class-9.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📗</div>
+<h3>कक्षा १०</h3>
+<p>SEE तयारी तथा अभ्यास</p>
+<a href="class-10.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📙</div>
+<h3>कक्षा ११</h3>
+<p>उच्च माध्यमिक तहको अध्ययन</p>
+<a href="class-11.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+<div class="class-card">
+<div class="class-icon">📕</div>
+<h3>कक्षा १२</h3>
+<p>NEB परीक्षा तयारी तथा अभ्यास</p>
+<a href="class-12.html">अध्ययन गर्नुहोस् →</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- SUBJECTS -->
+
+<section class="section">
+
+<div class="title">
+
+<h2>📖 मुख्य विषयहरू</h2>
+
+<p>विभिन्न विषयको अध्ययन तथा ज्ञान हासिल गर्नुहोस्।</p>
+
+</div>
+
+<div class="subject-grid">
+
+<div class="subject">
+<div class="subject-icon">📖</div>
+<div>
+<h3>नेपाली</h3>
+<p>व्याकरण, साहित्य, निबन्ध तथा लेखन।</p>
+</div>
+</div>
+
+<div class="subject">
+<div class="subject-icon">🔤</div>
+<div>
+<h3>English</h3>
+<p>Grammar, Vocabulary, Writing and Reading.</p>
+</div>
+</div>
+
+<div class="subject">
+<div class="subject-icon">➗</div>
+<div>
+<h3>गणित</h3>
+<p>अंकगणित, बीजगणित, ज्यामिति।</p>
+</div>
+</div>
+
+<div class="subject">
+<div class="subject-icon">🔬</div>
+<div>
+<h3>विज्ञान</h3>
+<p>भौतिक, रसायन तथा जीव विज्ञान।</p>
+</div>
+</div>
+
+<div class="subject">
+<div class="subject-icon">🌍</div>
+<div>
+<h3>सामाजिक शिक्षा</h3>
+<p>इतिहास, भूगोल, नागरिक तथा समाज।</p>
+</div>
+</div>
+
+<div class="subject">
+<div class="subject-icon">💻</div>
+<div>
+<h3>कम्प्युटर शिक्षा</h3>
+<p>कम्प्युटर आधारभूत ज्ञान र डिजिटल सीप।</p>
+</div>
+</div>
+
+</div>
+
+<div class="notice">
+
+<h2>🌟 ज्ञान नै सफलताको आधार हो!</h2>
+
+<p>
+निरन्तर पढौँ, नयाँ कुरा सिकौँ र आफ्नो भविष्य उज्ज्वल बनाऔँ।
+<br>
+ज्ञान संसार — पढौँ • सिकौँ • अगाडि बढौँ।
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+<h2>📚 ज्ञान संसार</h2>
+<p>पढौँ • सिकौँ • अगाडि बढौँ</p>
+<p>ज्ञान नै सफलताको आधार हो।</p>
+</div>
+
+<div>
+<h2>महत्त्वपूर्ण लिंक</h2>
+<p><a href="index.html">गृहपृष्ठ</a></p>
+<p><a href="school.html">विद्यालय ज्ञान</a></p>
+<p><a href="about.html">हाम्रो बारेमा</a></p>
+</div>
+
+<div>
+<h2>हाम्रो उद्देश्य</h2>
+<p>हरेक व्यक्तिसम्म गुणस्तरीय शैक्षिक ज्ञान पुर्‍याउनु।</p>
+<p>🇳🇵 Made in Nepal</p>
+</div>
+
+</div>
+
+<div class="copyright">
+
+© 2026 ज्ञान संसार। सर्वाधिकार सुरक्षित।
+<br>
+Designed with ❤️ for a better tomorrow.
+
+</div>
+
+</footer>
+
+<button class="top"
+onclick="window.scrollTo({top:0,behavior:'smooth'})">
+↑
+</button>
+
+<script>
+
+// DARK MODE
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+}
+
+// THEME SYSTEM
+
+function changeTheme(theme){
+
+const themes={
+
+blue:["#0878d1","#f2f7ff"],
+green:["#008b69","#eafff5"],
+pink:["#e83e8c","#fff0f7"],
+purple:["#7535bd","#f5edff"],
+orange:["#ed7900","#fff4e6"],
+red:["#d60038","#fff0f0"]
+
+};
+
+let t=themes[theme];
+
+document.documentElement.style.setProperty("--primary",t[0]);
+
+document.documentElement.style.setProperty("--bg",t[1]);
+
+}
+
+// SEARCH SYSTEM
+
+function searchContent(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let cards=document.querySelectorAll(".class-card");
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase();
+
+card.style.display=text.includes(input)?"block":"none";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
